@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "description": "Policy for the Northbridge AI agent demo. Matches documents 04 and 07.",
+  "approval_expiry_minutes": 15,
+  "approvers": ["ops.director", "it.admin"],
+  "tier0_tools": [
+    "assign_role",
+    "change_conditional_access",
+    "grant_consent",
+    "delete_user",
+    "wipe_device"
+  ],
+  "agents": {
+    "agt-mail-meeting-prod": {
+      "tools": {
+        "read_mail": "allow",
+        "read_calendar": "allow",
+        "read_transcript": "allow",
+        "create_draft": "allow"
+      }
+    },
+    "agt-knowledge-prod": {
+      "tools": {
+        "search_approved_sites": "allow"
+      },
+      "approved_sites": ["policies", "templates", "procedures"]
+    },
+    "agt-helpdesk-prod": {
+      "tools": {
+        "get_device_status": "allow",
+        "lookup_group": "allow",
+        "add_to_group": "tier2",
+        "reset_password": "tier1",
+        "reset_mfa": "tier1"
+      },
+      "allowlisted_groups": ["sg-software-adobe", "sg-software-visio"],
+      "tier2_limit_per_hour": 10
+    }
+  },
+  "output": {
+    "allowed_link_domains": ["northbridge.example"],
+    "strip_images": true
+  }
+}
